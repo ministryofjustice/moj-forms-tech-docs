@@ -46,7 +46,7 @@ You should see a key value pair in the handler that looks something like:
 
 `submission_id: 0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56\n`
 
-Copy the the submission_id, not including the `/n`:
+Copy the the submission_id, not including the `\n`:
 
 '0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56'
 
@@ -153,28 +153,28 @@ kubectl exec -ti -n formbuilder-platform-live-production fb-submitter-api-live-p
 
 1. Replays submissions without any attachments.
 
-So for a submission with the ID '0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56':
+    So for a submission with the ID '0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56':
 
-~~~~~~~~
-bundle exec rake replay_submission:process['0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56']
-~~~~~~~~
+    ~~~~~~~~
+    bundle exec rake replay_submission:process['0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56']
+    ~~~~~~~~
 
 2. Replaying submissions which have attachments.
 
-The filestore only validates JWT's that were created 60 seconds or less ago.
-So to replay any submissions with attachments after that we need to override the skew using the rake task.
+    The filestore only validates JWT's that were created 60 seconds or less ago.
+    So to replay any submissions with attachments after that we need to override the skew using the rake task.
 
-So to override with a 8000 second (2 hours and 13 minutes) timeout:
+    So to override with a 8000 second (2 hours and 13 minutes) timeout:
 
-~~~~~~~~
-bundle exec rake replay_submission:with_attachments['0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56',8000]
-~~~~~~~~
+    ~~~~~~~~
+    bundle exec rake replay_submission:with_attachments['0a1bc23d-4e56-7ff7-4e56-0a1bc23d4e56',8000]
+    ~~~~~~~~
 
-If the rake task fails, try increasing the skew timeout.
+    If the rake task fails, try increasing the skew timeout.
 
-The skew needs to take into account the time of the submission, a skew of 87000 will be enough to cover a 24hr window.
+    The skew needs to take into account the time of the submission, a skew of 87000 will be enough to cover a 24hr window.
 
-If the submission still does not replay.
+    If the submission still does not replay.
 
 ###Problem Attachments
 
@@ -294,10 +294,9 @@ bundle exec rake replay_submission:with_attachments['0a1bc23d-4e56-7ff7-4e56-0a1
 
 Once submitted successfully, remove any temp files you have saved.
 
-Let the Support Team/ Delivery manager know the details of the submission (and they will will contact the form owner).
+Let the Support Team/ Delivery Manager know the details of the submission (submission id, filenames, contact details etc.) and they will will contact the form owner.
 
-Is there a process in confluence?
-?????
+---
 
 ##Replaying failed HMCTS jobs
 
@@ -333,6 +332,7 @@ bundle exec rake replay_hmcts_adapter_submission:process[12345]
 
 This re-submits each Submission as a brand new Job to the HMCTS Adapter. In which case you should also delete the old ones on the Delayed::Job queue of the Adapter. The `list_failed_submission_id` also prints out the Job ID so you can use that to run: `Delayed::Job.delete(job_id)` from inside the Rails console. Carefully, of course!
 
+---
 
 ##Replaying successful submissions
 
